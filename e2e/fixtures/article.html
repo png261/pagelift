@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>How Tides Work | Harbour Notes</title>
+    <meta property="og:site_name" content="Harbour Notes" />
+    <style>
+      body { font: 16px/1.6 Georgia, serif; max-width: 720px; margin: 40px auto; }
+      .cookie { display: none; }
+    </style>
+    <script>window.tracker = 'SCRIPT-SHOULD-NOT-APPEAR';</script>
+  </head>
+  <body>
+    <nav><a href="/">Home</a> <a href="/archive">NAV-SHOULD-NOT-APPEAR</a></nav>
+    <div class="cookie">HIDDEN-SHOULD-NOT-APPEAR</div>
+    <article>
+      <h1>How Tides Work</h1>
+      <p id="intro">The sea rises and falls twice a day in most harbours. The cause is the pull of the Moon, with a smaller pull from the Sun, acting on a planet that keeps turning underneath the bulge of water.</p>
+      <p>You can read the <a href="/guides/tide-tables?utm_source=newsletter&amp;utm_medium=email&amp;page=2">tide tables guide</a> for local times, or see the <a href="https://example.org/moon?fbclid=abc123">orbit of the Moon</a> for the background. The pattern repeats roughly every twelve hours and twenty-five minutes.</p>
+      <h2>Spring and neap tides</h2>
+      <p>When the Sun and the Moon line up, their pulls add together and the range between high and low water is at its largest. These are <strong>spring tides</strong>. A week later the two pull at right angles and the range is small: <em>neap tides</em>.</p>
+      <div class="ad-slot"><p>AD-SHOULD-NOT-APPEAR Buy a boat today</p></div>
+      <ul>
+        <li>Spring tides
+          <ul>
+            <li>New moon</li>
+            <li>Full moon</li>
+          </ul>
+        </li>
+        <li>Neap tides</li>
+      </ul>
+      <figure>
+        <img src="images/tide-chart.png" alt="Tide chart for one week" />
+        <figcaption>One week of high and low water.</figcaption>
+      </figure>
+      <h2>Working out the range</h2>
+      <p>The range is simply high water minus low water. A short function is enough to work it out for a list of readings taken at the harbour wall over a day.</p>
+      <pre><code class="language-python">def tidal_range(heights):
+    return max(heights) - min(heights)
+</code></pre>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Range</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Spring</td><td>4.2 m</td></tr>
+          <tr><td>Neap</td><td>1.8 m</td></tr>
+        </tbody>
+      </table>
+      <blockquote><p>Time and tide wait for no one.</p></blockquote>
+      <p>Local geography changes everything. A narrow bay can turn a modest ocean tide into a rise of many metres, while an open coast a few miles away sees far less. That is why every harbour publishes its own tables.</p>
+    </article>
+    <footer><p>Harbour Notes, a fixture page for tests.</p></footer>
+  </body>
+</html>

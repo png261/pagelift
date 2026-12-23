@@ -1,0 +1,18 @@
+node_modules
+.output
+.wxt
+stats.html
+.env
+.env.*
+*.log
+.DS_Store
+__pycache__
+
+# Video build: the virtual environment and everything rendered. The finished film is kept in docs/assets.
+video/.venv
+video/out
+
+# Scratch file written while the store images are composed
+store/build/.frame.html
+
+marketing/captures

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-US">
+<head><title>Clipboard API - Web APIs | MDN</title><meta property="og:site_name" content="MDN Web Docs"></head>
+<body>
+<header><nav><a href="/en-US/">MDN</a><a href="/en-US/docs/Web">References</a></nav></header>
+<main id="content">
+<article class="main-page-content" lang="en-US">
+<header><h1>Clipboard API</h1></header>
+<div class="section-content"><p>The <strong>Clipboard API</strong> provides the ability to respond to clipboard commands (cut, copy, and paste), as well as to asynchronously read from and write to the system clipboard. It is available only in secure contexts, and the user has to grant permission before a page can read what is on the clipboard.</p></div>
+<section aria-labelledby="concepts_and_usage"><h2 id="concepts_and_usage"><a href="#concepts_and_usage">Concepts and usage</a></h2>
+<div class="section-content"><p>The <em>Clipboard API</em> allows users to programmatically read and write text and other kinds of data to and from the system clipboard in <a href="/en-US/docs/Web/Security/Secure_Contexts">secure contexts</a>. Events are fired as the result of cut, copy, and paste operations modifying the clipboard, and the page can observe them.</p></div></section>
+<section aria-labelledby="examples"><h2 id="examples"><a href="#examples">Examples</a></h2>
+<div class="section-content">
+<h3 id="accessing_the_clipboard"><a href="#accessing_the_clipboard">Accessing the clipboard</a><a class="permalink" href="#accessing_the_clipboard">#</a></h3>
+<p>The system clipboard is accessed through the <code>Navigator.clipboard</code> global. This snippet fetches the text from the clipboard and appends it to the first element found with the class <code>editor</code>.</p>
+<div class="code-example"><div class="example-header"><span class="language-name">js</span><button type="button" class="icon copy-icon"><span class="visually-hidden">Copy</span></button></div><pre class="brush: js notranslate"><code>navigator.clipboard
+  .readText()
+  .then((clipText) =&gt; (document.querySelector(".editor").innerText += clipText));
+</code></pre></div>
+<div class="code-example"><div class="example-header"><span class="language-name">html</span></div><pre class="brush: html notranslate"><code>&lt;div class="editor"&gt;&lt;/div&gt;
+</code></pre></div>
+</div></section>
+<section aria-labelledby="browser_compatibility"><h2 id="browser_compatibility"><a href="#browser_compatibility">Browser compatibility</a></h2>
+<table class="bc-table"><thead><tr><td></td><th colspan="2">desktop</th></tr><tr><td></td><th>Chrome</th><th>Firefox</th></tr></thead>
+<tbody><tr><th scope="row"><a href="/en-US/docs/Web/API/Clipboard"><code>Clipboard</code></a></th><td class="bc-support"><button type="button" title="Toggle history"><div class="bcd-cell-text-wrapper"><div class="bcd-cell-icons"><abbr class="icon icon-yes" title="Chrome – Full support"></abbr></div><div class="bcd-cell-text-copy"><span class="bc-version-label">66</span></div></div></button></td><td class="bc-support"><button type="button"><div><span class="bc-version-label">63</span></div><div>footnote</div></button></td></tr>
+<tr><th scope="row"><code>read</code></th><td>76</td><td>127</td></tr></tbody></table>
+</section>
+</article>
+</main>
+<footer><p>Your blueprint for a better internet.</p></footer>
+</body></html>

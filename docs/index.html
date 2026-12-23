@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageLift: copy any page as clean Markdown, in one click</title>
+<meta name="description" content="PageLift is an open-source Chrome extension that turns the page you are reading, or the part you selected, into clean Markdown for ChatGPT, Claude, Obsidian and Notion.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PageLift: copy any page as clean Markdown, in one click">
+<meta property="og:description" content="PageLift is an open-source Chrome extension that turns the page you are reading, or the part you selected, into clean Markdown for ChatGPT, Claude, Obsidian and Notion.">
+<meta property="og:image" content="https://png261.github.io/pagelift/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://png261.github.io/pagelift/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-128.png" type="image/png" sizes="128x128">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><img src="assets/icon.svg" alt="" width="28" height="28">PageLift</a>
+    <nav aria-label="Main">
+      <a href="#video">Video</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Free and Pro</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/png261/pagelift">GitHub</a>
+    </nav>
+    <a class="btn btn-sm" data-store href="https://github.com/png261/pagelift"><span data-store-label>Coming soon</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Open source. Free for single pages.</p>
+      <h1>Any page as clean Markdown, <span class="grad">in one click.</span></h1>
+      <p class="lead">PageLift turns the page you are reading, or just the part you selected, into tidy Markdown and puts it on your clipboard. Ready for ChatGPT, Claude, Obsidian and Notion.</p>
+      <div class="cta">
+        <a class="btn" data-store href="https://github.com/png261/pagelift"><span data-store-label>Coming soon to the Chrome Web Store</span><span class="btn-note" data-store-note hidden>It's free</span></a>
+        <a class="btn btn-ghost" href="https://github.com/png261/pagelift">View on GitHub</a>
+      </div>
+      <p class="fine">The Chrome Web Store listing is in review, so the button starts working once it is approved. Until then you can <a href="#install">install from source</a>.</p>
+    </div>
+    <div class="hero-art">
+      <div class="glow" aria-hidden="true"></div>
+      <picture><source srcset="assets/popup-main-dark.png" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/popup-main-light.png" width="380" height="510" alt="The PageLift popup showing an article converted to Markdown, with word and token counts"></picture>
+    </div>
+  </section>
+
+  <section id="video" class="wrap section">
+    <h2>See it in under 40 seconds</h2>
+    <p class="sub">The whole idea, start to finish.</p>
+    <video class="film" controls preload="none" playsinline poster="assets/poster.jpg" width="1920" height="1080">
+      <source src="assets/pagelift-promo.mp4" type="video/mp4">
+      <track kind="captions" src="assets/pagelift-promo.vtt" srclang="en" label="English">
+      <a href="assets/pagelift-promo.mp4">Download the video</a>
+    </video>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>From a cluttered page to clean Markdown</h2>
+    <p class="sub">Menus, adverts, cookie banners and tracking links are left behind. This is real output from the page on the left.</p>
+    <div class="ba">
+      <figure class="ba-side">
+        <figcaption>The page</figcaption>
+        <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>harbournotes.example/how-tides-work</span></div><img src="assets/page-before.png" width="1180" height="760" alt="A demonstration article page with a menu, a sidebar, an advert and a cookie banner" loading="lazy"></div>
+      </figure>
+      <div class="ba-arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <figure class="ba-side">
+        <figcaption>What PageLift copies</figcaption>
+        <div class="md"><div class="bar">how-tides-work.md</div><pre tabindex="0"><span class="h"># How Tides Work</span>
+
+Source: [Harbour Notes](https://harbournotes.example/how-tides-work)
+
+Guides · 6 minute read
+
+The sea rises and falls twice a day in most harbours. The cause is the pull of the Moon, with a smaller pull from the Sun, acting on a planet that keeps turning underneath the bulge of water.
+
+You can read the [tide tables guide](https://harbournotes.example/guides/tide-tables?page=2) for local times, or see the [orbit of the Moon](https://example.org/moon) for the background. The pattern repeats roughly every twelve hours and twenty-five minutes.
+
+<span class="h">## Spring and neap tides</span>
+
+When the Sun and the Moon line up, their pulls add together and the range between high and low water is at its largest. These are **spring tides**. A week later the two pull at right angles and the range is small: *neap tides*.
+
+- Spring tides
+  - New moon
+  - Full moon
+- Neap tides
+
+![Tide chart for one week](https://harbournotes.example/images/tide-chart.svg)
+
+One week of high and low water.
+
+<span class="h">## Working out the range</span>
+
+The range is simply high water minus low water. A short function is enough to work it out for a list of readings taken at the harbour wall over a day.
+
+<span class="c">```python</span>
+<span class="c">def tidal_range(heights):</span>
+<span class="c">    return max(heights) - min(heights)</span>
+<span class="c">```</span>
+
+<span class="t">| Phase | Range |</span>
+<span class="t">| --- | --- |</span>
+<span class="t">| Spring | 4.2 m |</span>
+<span class="t">| Neap | 1.8 m |</span>
+
+<span class="q">&gt; Time and tide wait for no one.</span>
+
+Local geography changes everything. A narrow bay can turn a modest ocean tide into a rise of many metres, while an open coast a few miles away sees far less. That is why every harbour publishes its own tables.</pre></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="wrap section">
+    <h2>Built for pasting into the tools you use</h2>
+    <p class="sub">Everything on this page is in the free version unless it says Pro.</p>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <h3>Article, Selection or Full page</h3>
+        <p>Article mode finds the main content with Mozilla's Readability. Select some text first and only that part is converted. Full page takes everything visible.</p>
+        <ul class="ticks">
+          <li>Copies the moment the popup opens</li>
+          <li>Keyboard shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></li>
+          <li>Light and dark, following your system</li>
+        </ul>
+      </div>
+      <div class="feature-art"><picture><source srcset="assets/popup-selection-dark.png" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/popup-selection-light.png" width="340" height="456" alt="The PageLift popup in Selection mode showing only the selected section as Markdown" loading="lazy"></picture></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <h3>You decide what goes in</h3>
+        <p>Keep the title and source link or drop them. Keep images or leave them out. A word count and an approximate token count show how much you are about to paste.</p>
+        <ul class="ticks">
+          <li>Copy Markdown, or download a <code>.md</code> file</li>
+          <li>Relative links and image addresses are made absolute</li>
+          <li><code>utm_*</code>, <code>fbclid</code>, <code>gclid</code> and other tracking parameters are removed</li>
+        </ul>
+      </div>
+      <div class="feature-art"><picture><source srcset="assets/popup-options-dark.png" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/popup-options-light.png" width="340" height="456" alt="The PageLift popup with the title and images switches turned off" loading="lazy"></picture></div>
+    </div>
+
+    <div class="grid">
+      <article><span class="ic">| |</span><h3>Tables that survive</h3><p>Regular tables become Markdown tables. Label and value boxes become tidy lists. No raw HTML is left in the result.</p></article>
+      <article><span class="ic">```</span><h3>Code blocks with their language</h3><p>Fenced code keeps its language tag, including examples that live inside web components.</p></article>
+      <article><span class="ic">−ads</span><h3>No clutter</h3><p>Scripts, styles, navigation, hidden elements and advert blocks are left out.</p></article>
+      <article><span class="ic">- [ ]</span><h3>Proper Markdown</h3><p>Headings, nested lists, task lists, block quotes and strikethrough come through as you would write them.</p></article>
+      <article><span class="ic">~4c</span><h3>Token estimate</h3><p>Characters divided by four: a rough guide to how much of a chat window the page will take.</p></article>
+      <article><span class="ic">.md</span><h3>Copy or download</h3><p>Paste straight into a chat or a note, or save a file with a safe name taken from the page title.</p></article>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap section">
+    <h2>Free and Pro</h2>
+    <p class="sub">Single pages are free, with no limits and no account. Pro is one payment for people who clip a lot.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <ul class="ticks">
+          <li>Article, Selection and Full page</li>
+          <li>Copy and download</li>
+          <li>Title, source link and image switches</li>
+          <li>Word and token counts</li>
+          <li>Clean links, tables and code blocks</li>
+        </ul>
+        <a class="btn btn-ghost" data-store href="https://github.com/png261/pagelift"><span data-store-label>Coming soon to the Chrome Web Store</span></a>
+      </article>
+      <article class="plan plan-pro">
+        <h3>Pro <span class="badge">One payment</span></h3>
+        <p class="price">$9 <small>once</small></p>
+        <ul class="ticks">
+          <li>Everything in Free</li>
+          <li><strong>All tabs in this window</strong>, as one document or one file per tab</li>
+          <li><strong>Header template</strong> with <code>{title}</code> <code>{url}</code> <code>{date}</code> <code>{site}</code>, for example YAML front matter for Obsidian</li>
+          <li><strong>History</strong> of your last 20 clips, kept on your device</li>
+        </ul>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_VjcDkquytBUkm3p2HcxXwIxyb6sj3sN6jSlk5485xrE" rel="noopener">Get Pro · $9 once</a>
+        <p class="fine">Sold through Polar, which sends you a licence key. Enter it under "More" in the popup.</p>
+      </article>
+      <div class="plan-art">
+        <picture><source srcset="assets/popup-pro-template-dark.png" media="(prefers-color-scheme: dark)"><img class="shot" src="assets/popup-pro-template-light.png" width="300" height="415" alt="The Pro header template panel with an Obsidian front matter preset" loading="lazy"></picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="wrap section">
+    <div class="panel">
+      <div>
+        <h2>Private by design</h2>
+        <p class="sub">No account, no analytics, no server of our own.</p>
+        <p class="panel-link"><a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+      <ul class="checks">
+        <li><strong>Pages stay on your computer.</strong> The page is converted inside your browser. Page content, addresses and your clips are never uploaded.</li>
+        <li><strong>One network request, for Pro only.</strong> When you activate a Pro licence key, and about once a day afterwards, the key is sent to Polar (<code>api.polar.sh</code>), the payment provider, to confirm it is valid. Nothing else is sent. Without a licence key, PageLift makes no network requests at all.</li>
+        <li><strong>Minimal permissions.</strong> <code>activeTab</code> and <code>scripting</code> to read the tab you are on, only when you open PageLift, and <code>storage</code> for your settings. Access to other tabs is asked for only when a Pro user starts "Clip all tabs".</li>
+        <li><strong>Open source.</strong> Every line is on <a href="https://github.com/png261/pagelift">GitHub</a> under the MIT licence.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Which pages does it work on?</summary><p>Any ordinary web page. Chrome does not let extensions read its own pages, the Chrome Web Store or the built-in PDF viewer; PageLift tells you when a page cannot be read.</p></details>
+      <details><summary>What if it misses part of the article?</summary><p>Switch to Full page, or select the part you want and open PageLift again. Selected text always takes priority.</p></details>
+      <details><summary>How accurate is the token count?</summary><p>It is an estimate: the number of characters divided by four. Real counts depend on the model, so treat it as a guide.</p></details>
+      <details><summary>Is Pro a subscription?</summary><p>No. It is one payment of $9. Payment is handled by Polar, which sends you a licence key by email.</p></details>
+      <details><summary>Does Pro work offline?</summary><p>Yes. The key is checked when you activate it and about once a day after that. If Polar cannot be reached, Pro keeps working.</p></details>
+      <details><summary>Does the free version send anything anywhere?</summary><p>No. Without a licence key PageLift makes no network requests at all.</p></details>
+      <details><summary>Where do I get help or report a problem?</summary><p>Open an issue at <a href="https://github.com/png261/pagelift/issues">github.com/png261/pagelift/issues</a>.</p></details>
+    </div>
+  </section>
+
+  <section id="install" class="wrap section">
+    <h2>Install</h2>
+    <div class="two">
+      <article class="card">
+        <h3>Chrome Web Store</h3>
+        <p>The listing is in review. Once it is approved, this button installs PageLift in one click.</p>
+        <a class="btn btn-sm" data-store href="https://github.com/png261/pagelift"><span data-store-label>Coming soon to the Chrome Web Store</span></a>
+      </article>
+      <article class="card">
+        <h3>From source</h3>
+        <pre class="code" tabindex="0">git clone https://github.com/png261/pagelift.git
+cd pagelift
+pnpm install
+pnpm build</pre>
+        <p>Then open <code>chrome://extensions</code>, turn on Developer mode, choose "Load unpacked" and select <code>.output/chrome-mv3</code>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span class="logo"><img src="assets/icon.svg" alt="" width="20" height="20">PageLift</span>
+  <span>MIT licensed. Built with <a href="https://wxt.dev">WXT</a>.</span>
+  <span class="foot-links"><a href="privacy.html">Privacy</a><a href="https://github.com/png261/pagelift/issues">Support</a><a href="https://github.com/png261/pagelift">GitHub</a></span>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

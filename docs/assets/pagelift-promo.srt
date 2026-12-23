@@ -1,0 +1,75 @@
+1
+00:00:00,370 --> 00:00:02,680
+Pasting a web page into your AI chat?
+
+2
+00:00:02,700 --> 00:00:03,774
+You get the menus,
+
+3
+00:00:03,794 --> 00:00:05,786
+the ads and the cookie banner too.
+
+4
+00:00:05,906 --> 00:00:07,903
+PageLift fixes that in one click.
+
+5
+00:00:07,923 --> 00:00:09,201
+It finds the article,
+
+6
+00:00:09,221 --> 00:00:10,752
+turns it into clean Markdown,
+
+7
+00:00:10,772 --> 00:00:11,875
+and copies it.
+
+8
+00:00:11,995 --> 00:00:14,870
+Tables, code blocks and links come through intact.
+
+9
+00:00:14,890 --> 00:00:16,942
+Tracking parameters are removed.
+
+10
+00:00:17,062 --> 00:00:19,025
+Take the article, a selection,
+
+11
+00:00:19,045 --> 00:00:20,141
+or the full page.
+
+12
+00:00:20,161 --> 00:00:22,478
+And see the token count before you paste.
+
+13
+00:00:22,598 --> 00:00:24,655
+Pages are converted on your computer.
+
+14
+00:00:24,675 --> 00:00:26,391
+Nothing you read is uploaded.
+
+15
+00:00:26,511 --> 00:00:28,160
+Single pages are free.
+
+16
+00:00:28,180 --> 00:00:29,830
+Pro adds all tabs at once,
+
+17
+00:00:29,850 --> 00:00:31,225
+header templates and history,
+
+18
+00:00:31,245 --> 00:00:33,165
+for nine dollars, once.
+
+19
+00:00:33,285 --> 00:00:36,069
+PageLift. Free on the Chrome Web Store.

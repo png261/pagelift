@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PageLift</title>
+  </head>
+  <body>
+    <header class="brand">
+      <img src="/icon/48.png" alt="" width="28" height="28" />
+      <div class="brand-text">
+        <h1>PageLift</h1>
+        <p>This page as clean Markdown</p>
+      </div>
+      <span id="status" class="pill" role="status" aria-live="polite"></span>
+    </header>
+
+    <main id="view-clip">
+      <section id="card" class="card" aria-label="Markdown to copy">
+        <div class="page">
+          <span id="avatar" class="avatar" aria-hidden="true"></span>
+          <div class="page-text">
+            <div id="page-title" class="page-title"></div>
+            <div id="page-host" class="page-host"></div>
+          </div>
+          <dl class="stats">
+            <div>
+              <dd id="stat-words">0</dd>
+              <dt>words</dt>
+            </div>
+            <div>
+              <dd id="stat-tokens">0</dd>
+              <dt>tokens <span class="approx">approx.</span></dt>
+            </div>
+          </dl>
+        </div>
+        <pre id="preview" tabindex="0" aria-label="Markdown preview"></pre>
+        <div id="message" class="message" hidden>
+          <strong id="message-title"></strong>
+          <span id="message-text"></span>
+        </div>
+      </section>
+
+      <fieldset class="segmented" id="modes">
+        <legend class="visually-hidden">What to clip</legend>
+        <input type="radio" name="mode" id="mode-article" value="article" />
+        <label for="mode-article">Article</label>
+        <input type="radio" name="mode" id="mode-selection" value="selection" />
+        <label for="mode-selection">Selection</label>
+        <input type="radio" name="mode" id="mode-full" value="full" />
+        <label for="mode-full">Full page</label>
+      </fieldset>
+
+      <div class="options">
+        <label class="switch-row">
+          <span>Include title and source link</span>
+          <input type="checkbox" role="switch" id="include-header" />
+        </label>
+        <label class="switch-row">
+          <span>Include images</span>
+          <input type="checkbox" role="switch" id="include-images" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="copy" class="button primary">Copy Markdown</button>
+        <button type="button" id="download" class="button">Download .md</button>
+      </div>
+    </main>
+
+    <main id="view-pro" hidden>
+      <section class="card pro-card" aria-labelledby="pro-heading">
+        <div class="pro-head">
+          <h2 id="pro-heading">PageLift Pro</h2>
+          <span id="pro-state" class="tag"></span>
+        </div>
+
+        <!-- Locked -->
+        <div id="pro-locked">
+          <ul class="features">
+            <li>
+              <button type="button" class="feature" data-feature="batch">
+                <span class="lock" aria-hidden="true"></span>
+                <span class="feature-text">
+                  <strong>All tabs in this window <span class="pro-badge">Pro</span></strong>
+                  <span>One document, or one file per tab.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="feature" data-feature="template">
+                <span class="lock" aria-hidden="true"></span>
+                <span class="feature-text">
+                  <strong>Header template <span class="pro-badge">Pro</span></strong>
+                  <span>Your own header, such as YAML front matter.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="feature" data-feature="history">
+                <span class="lock" aria-hidden="true"></span>
+                <span class="feature-text">
+                  <strong>History <span class="pro-badge">Pro</span></strong>
+                  <span>Your last 20 clips, kept on this device.</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+          <div class="upgrade">
+            <a id="upgrade-link" class="button primary" target="_blank" rel="noopener"></a>
+            <span id="upgrade-text">One payment. Everything you use today stays free.</span>
+          </div>
+          <form id="license-form" class="license">
+            <label for="license-key">Already bought? Enter your licence key</label>
+            <div class="license-row">
+              <input type="text" id="license-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PAGE-..." />
+              <button type="submit" id="license-submit" class="button">Activate</button>
+            </div>
+            <p id="license-message" class="field-message" role="status" aria-live="polite" hidden></p>
+            <p class="help">Your key is checked with Polar, the payment provider.</p>
+          </form>
+        </div>
+
+        <!-- Unlocked -->
+        <div id="pro-unlocked" hidden>
+          <p id="pro-message" class="field-message" data-kind="ok" role="status" aria-live="polite" hidden></p>
+          <fieldset class="segmented" id="pro-tabs">
+            <legend class="visually-hidden">Pro feature</legend>
+            <input type="radio" name="pro-tab" id="tab-batch" value="batch" checked />
+            <label for="tab-batch">All tabs</label>
+            <input type="radio" name="pro-tab" id="tab-template" value="template" />
+            <label for="tab-template">Template</label>
+            <input type="radio" name="pro-tab" id="tab-history" value="history" />
+            <label for="tab-history">History</label>
+          </fieldset>
+
+          <div id="panel-batch" class="panel">
+            <p class="help">Clips the article from every tab in this window. Chrome asks once for access to the open pages.</p>
+            <fieldset class="segmented" id="batch-output">
+              <legend class="visually-hidden">Batch output</legend>
+              <input type="radio" name="batch-output" id="batch-single" value="single" />
+              <label for="batch-single">One document</label>
+              <input type="radio" name="batch-output" id="batch-files" value="files" />
+              <label for="batch-files">One file per tab</label>
+            </fieldset>
+            <div class="actions">
+              <button type="button" id="batch-run" class="button primary">Clip all tabs</button>
+              <button type="button" id="batch-download" class="button" disabled>Download .md</button>
+            </div>
+            <p id="batch-status" class="help" role="status" aria-live="polite"></p>
+          </div>
+
+          <div id="panel-template" class="panel" hidden>
+            <label class="switch-row">
+              <span>Use my header template</span>
+              <input type="checkbox" role="switch" id="use-template" />
+            </label>
+            <label class="field-label" for="template">Template</label>
+            <textarea id="template" rows="6" spellcheck="false" maxlength="2000"></textarea>
+            <p class="help">
+              Placeholders: <code>{title}</code> <code>{url}</code> <code>{date}</code> <code>{site}</code>
+            </p>
+            <div class="actions">
+              <button type="button" id="template-obsidian" class="button">Obsidian preset</button>
+              <button type="button" id="template-reset" class="button">Reset to default</button>
+            </div>
+          </div>
+
+          <div id="panel-history" class="panel" hidden>
+            <ul id="history-list" class="history"></ul>
+            <p id="history-empty" class="help">Nothing here yet. Clips you copy are kept on this device.</p>
+            <div class="actions">
+              <button type="button" id="history-clear" class="button">Clear history</button>
+            </div>
+          </div>
+
+          <button type="button" id="deactivate" class="link-button">Remove licence</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="foot-private">Your pages never leave this browser</span>
+      <button type="button" id="nav" class="foot-nav" aria-expanded="false" aria-controls="view-pro">
+        <span id="nav-label">More</span>
+        <span class="pro-badge" id="nav-badge">Pro</span>
+      </button>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shadow Examples - Component Docs</title>
+    <meta property="og:site_name" content="Component Docs" />
+  </head>
+  <body>
+    <main>
+      <h1>Shadow Examples</h1>
+      <p>Documentation sites often render their code examples inside web components. The code lives in a shadow root, which a plain copy of the page would miss completely, so the reader would get the prose without any of the examples.</p>
+      <h2 id="usage"><a href="#usage">Usage</a></h2>
+      <p>The example below is drawn by a custom element with an open shadow root. The text after it is passed in through a slot and has to stay in its place in the reading order.</p>
+      <code-example language="js">Slotted caption for the example.</code-example>
+      <p>That is all there is to it. A closed shadow root cannot be read by any extension, so content inside one is still left out of the result.</p>
+    </main>
+    <script>
+      customElements.define(
+        'code-example',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            const root = this.attachShadow({ mode: 'open' });
+            const style = document.createElement('style');
+            style.textContent = '.gone { display: none } /* SHADOW-STYLE-SHOULD-NOT-APPEAR */';
+            const wrap = document.createElement('div');
+            wrap.className = 'code-example';
+            const bar = document.createElement('div');
+            bar.className = 'example-header';
+            const label = document.createElement('span');
+            label.className = 'language-name';
+            label.textContent = this.getAttribute('language');
+            const button = document.createElement('button');
+            button.textContent = 'Copy';
+            bar.append(label, button);
+            const pre = document.createElement('pre');
+            pre.className = 'brush: ' + this.getAttribute('language') + ' notranslate';
+            const code = document.createElement('code');
+            code.textContent = 'const shadow = host.shadowRoot;\nconsole.log(shadow.mode);\n';
+            pre.append(code);
+            wrap.append(bar, pre);
+            const hidden = document.createElement('p');
+            hidden.className = 'gone';
+            hidden.textContent = 'SHADOW-HIDDEN-SHOULD-NOT-APPEAR';
+            const caption = document.createElement('p');
+            caption.append(document.createElement('slot'));
+            root.append(style, wrap, hidden, caption);
+          }
+        },
+      );
+    </script>
+  </body>
+</html>

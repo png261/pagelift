@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Tides Work | Harbour Notes</title>
+<meta property="og:site_name" content="Harbour Notes">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.65 Georgia, 'Times New Roman', serif; color: #1c2530; background: #fff; }
+  .top { display: flex; align-items: center; gap: 26px; padding: 14px 40px; border-bottom: 1px solid #e3e8ee; font: 14px/1 -apple-system, system-ui, sans-serif; }
+  .top strong { font-size: 18px; letter-spacing: -0.01em; margin-right: auto; }
+  .top a { color: #51606f; text-decoration: none; }
+  .top .sub { padding: 9px 14px; border-radius: 8px; background: #1c2530; color: #fff; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 44px; max-width: 1040px; margin: 0 auto; padding: 34px 40px; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 24px; margin: 30px 0 8px; }
+  .by { font: 13px/1 -apple-system, system-ui, sans-serif; color: #6b7a89; margin-bottom: 22px; }
+  a { color: #0b72b9; }
+  .ad-slot { margin: 22px 0; padding: 18px; text-align: center; border: 1px dashed #c9d2dc; background: #f6f8fa; font: 13px/1.4 -apple-system, system-ui, sans-serif; color: #7b8896; }
+  .ad-slot b { display: block; font-size: 17px; color: #1c2530; margin: 4px 0; }
+  aside { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #51606f; }
+  aside .box { padding: 16px; border: 1px solid #e3e8ee; border-radius: 10px; margin-bottom: 18px; }
+  aside h4 { margin: 0 0 8px; color: #1c2530; font-size: 14px; }
+  aside ul { margin: 0; padding-left: 18px; }
+  pre { padding: 14px 16px; border-radius: 8px; background: #f3f5f8; font: 14px/1.5 ui-monospace, Menlo, monospace; overflow: auto; }
+  table { border-collapse: collapse; margin: 16px 0; font: 15px/1.4 -apple-system, system-ui, sans-serif; }
+  th, td { padding: 8px 18px; border: 1px solid #dfe5eb; text-align: left; }
+  th { background: #f3f5f8; }
+  blockquote { margin: 18px 0; padding-left: 16px; border-left: 3px solid #c9d2dc; color: #51606f; font-style: italic; }
+  figure { margin: 20px 0; } figure img { display: block; width: 100%; border-radius: 8px; } figcaption { font: 13px/1.4 -apple-system, system-ui, sans-serif; color: #6b7a89; margin-top: 6px; }
+  .cookie { position: fixed; left: 24px; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 12px; background: #1c2530; color: #fff; font: 14px/1.4 -apple-system, system-ui, sans-serif; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .cookie span { margin-right: auto; } .cookie i { font-style: normal; padding: 8px 14px; border-radius: 8px; background: #fff; color: #1c2530; font-weight: 600; }
+  footer { border-top: 1px solid #e3e8ee; padding: 22px 40px; font: 13px/1.5 -apple-system, system-ui, sans-serif; color: #6b7a89; }
+</style>
+</head>
+<body>
+<nav class="top"><strong>Harbour Notes</strong><a href="/">Home</a><a href="/guides">Guides</a><a href="/weather">Weather</a><a href="/shop">Shop</a><a class="sub" href="/subscribe">Subscribe</a></nav>
+<div class="cols">
+<article>
+<h1>How Tides Work</h1>
+<p class="by">Guides · 6 minute read</p>
+<p>The sea rises and falls twice a day in most harbours. The cause is the pull of the Moon, with a smaller pull from the Sun, acting on a planet that keeps turning underneath the bulge of water.</p>
+<p>You can read the <a href="/guides/tide-tables?utm_source=newsletter&amp;utm_medium=email&amp;page=2">tide tables guide</a> for local times, or see the <a href="https://example.org/moon?fbclid=abc123">orbit of the Moon</a> for the background. The pattern repeats roughly every twelve hours and twenty-five minutes.</p>
+<h2>Spring and neap tides</h2>
+<p>When the Sun and the Moon line up, their pulls add together and the range between high and low water is at its largest. These are <strong>spring tides</strong>. A week later the two pull at right angles and the range is small: <em>neap tides</em>.</p>
+<div class="ad-slot">Advertisement<b>Buy a boat today</b>Finance from 4.9% APR</div>
+<ul><li>Spring tides<ul><li>New moon</li><li>Full moon</li></ul></li><li>Neap tides</li></ul>
+<figure><img src="/images/tide-chart.svg" alt="Tide chart for one week" width="660" height="200"><figcaption>One week of high and low water.</figcaption></figure>
+<h2>Working out the range</h2>
+<p>The range is simply high water minus low water. A short function is enough to work it out for a list of readings taken at the harbour wall over a day.</p>
+<pre><code class="language-python">def tidal_range(heights):
+    return max(heights) - min(heights)
+</code></pre>
+<table><thead><tr><th>Phase</th><th>Range</th></tr></thead><tbody><tr><td>Spring</td><td>4.2 m</td></tr><tr><td>Neap</td><td>1.8 m</td></tr></tbody></table>
+<blockquote><p>Time and tide wait for no one.</p></blockquote>
+<p>Local geography changes everything. A narrow bay can turn a modest ocean tide into a rise of many metres, while an open coast a few miles away sees far less. That is why every harbour publishes its own tables.</p>
+</article>
+<aside>
+  <div class="box"><h4>Most read</h4><ul><li><a href="/anchoring">Anchoring in a crowded bay</a></li><li><a href="/fog">What to do in fog</a></li><li><a href="/knots">Five knots worth knowing</a></li></ul></div>
+  <div class="box"><h4>Newsletter</h4>One email a week with tide times and harbour news.</div>
+</aside>
+</div>
+<footer>Harbour Notes. A demonstration page used for PageLift's screenshots.</footer>
+<div class="cookie" role="dialog" aria-label="Cookies"><span>We use cookies to improve your experience and show relevant offers.</span><i>Accept all</i></div>
+</body>
+</html>

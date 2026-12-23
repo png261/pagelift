@@ -1,0 +1,13 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "lines": [
+    "Pasting a web page into your AI chat? You get the menus, the ads and the cookie banner too.",
+    "PageLift fixes that in one click. It finds the article, turns it into clean Markdown, and copies it.",
+    "Tables, code blocks and links come through intact. Tracking parameters are removed.",
+    "Take the article, a selection, or the full page. And see the token count before you paste.",
+    "Pages are converted on your computer. Nothing you read is uploaded.",
+    "Single pages are free. Pro adds all tabs at once, header templates and history, for nine dollars, once.",
+    "PageLift. Free on the Chrome Web Store."
+  ]
+}

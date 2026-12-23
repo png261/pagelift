@@ -1,0 +1,40 @@
+{
+  "name": "pagelift",
+  "description": "Turn the current page or selection into clean Markdown for ChatGPT, Claude, Obsidian and Notion.",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:dev": "wxt build --mode development",
+    "zip": "wxt zip",
+    "icons": "node scripts/icons.mjs",
+    "compile": "tsc --noEmit",
+    "test": "bun test utils",
+    "e2e": "node e2e/run.mjs",
+    "postinstall": "wxt prepare"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "spawn-sync"
+    ]
+  },
+  "dependencies": {
+    "@joplin/turndown-plugin-gfm": "^1.0.73",
+    "@mozilla/readability": "^0.6.0",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/turndown": "^5.0.6",
+    "linkedom": "^0.18.15",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "wxt": "^0.21.5"
+  },
+  "license": "MIT"
+}
